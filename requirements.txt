@@ -1,0 +1,8 @@
+flask==3.1.1
+flask-cors==5.0.1
+flask-sqlalchemy==3.1.1
+numpy==2.2.6
+scikit-learn==1.6.1
+python-dotenv==1.1.0
+google-genai==1.14.0
+gunicorn==23.0.0

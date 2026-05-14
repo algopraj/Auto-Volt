@@ -1,0 +1,14 @@
+# Auto-Volt deployment on Render
+services:
+  - type: web
+    name: auto-volt
+    runtime: python
+    buildCommand: chmod +x build.sh && ./build.sh
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        value: auto-volt-production-secret-2026
+      - key: GEMINI_API_KEY
+        value: AIzaSyDzlGboDBhAGhbVYuAuSmMp9fLFTHwzozI

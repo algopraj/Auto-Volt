@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Volt | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-page">
+    <div class="grid-bg"></div>
+
+    <!-- Top Nav -->
+    <nav class="nav-bar">
+        <div class="nav-brand">
+            <a href="/" class="brand-link">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <span class="brand-text">AUTO-VOLT</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <span class="nav-status"><span class="status-dot"></span> <span id="ai-engine-label">Loading...</span></span>
+            <button class="btn-icon" onclick="refreshAll()" title="Refresh Data">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <a href="/logout" class="btn-icon" title="Logout" style="text-decoration:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Real-time Alert Toasts -->
+    <div class="alert-container" id="alert-container"></div>
+
+    <main class="dash-main">
+        <!-- Factory Overview Row -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Factory Overview
+            </h2>
+            <div class="kpi-grid" id="kpi-grid">
+                <div class="kpi-card" id="kpi-energy"><div class="kpi-icon energy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-total-energy">--</div><div class="kpi-label">Total Energy (kWh)</div></div></div>
+                <div class="kpi-card" id="kpi-power"><div class="kpi-icon power-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-current-power">--</div><div class="kpi-label">Current Power (kW)</div></div></div>
+                <div class="kpi-card" id="kpi-waste"><div class="kpi-icon waste-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-waste-pct">--</div><div class="kpi-label">Energy Waste %</div></div></div>
+                <div class="kpi-card" id="kpi-efficiency"><div class="kpi-icon eff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-eff-value">--</div><div class="kpi-label">Overall Efficiency</div></div></div>
+                <div class="kpi-card" id="kpi-overloads"><div class="kpi-icon overload-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-overload-count">--</div><div class="kpi-label">Overload Events</div></div></div>
+                <div class="kpi-card" id="kpi-idle"><div class="kpi-icon idle-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-body"><div class="kpi-value" id="kpi-idle-pct">--</div><div class="kpi-label">Idle Waste %</div></div></div>
+            </div>
+        </section>
+
+        <!-- Machine Cards -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+                Machine Status
+            </h2>
+            <div class="machine-grid" id="machine-grid"></div>
+        </section>
+
+        <!-- Charts Row 1: Energy Distribution + Daily Trend -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Energy Analytics
+            </h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Energy Distribution by Machine</h3>
+                    <div class="chart-wrap"><canvas id="chart-pie-energy"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Waste Distribution</h3>
+                    <div class="chart-wrap"><canvas id="chart-pie-waste"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2: Line charts -->
+        <section class="dash-section">
+            <div class="chart-grid">
+                <div class="chart-card wide">
+                    <div class="chart-header">
+                        <h3 class="chart-title">24-Hour Power Profile</h3>
+                        <select id="hourly-machine-select" class="chart-select" onchange="loadHourlyChart()"></select>
+                    </div>
+                    <div class="chart-wrap-wide"><canvas id="chart-hourly"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dash-section">
+            <div class="chart-grid">
+                <div class="chart-card wide">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Daily Energy Trend (14 Days)</h3>
+                        <select id="daily-machine-select" class="chart-select" onchange="loadDailyChart()"></select>
+                    </div>
+                    <div class="chart-wrap-wide"><canvas id="chart-daily"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictions Section -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                AI Predictions
+            </h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Overload Risk (Next 24h)</h3>
+                    <div class="prediction-list" id="overload-list"><p class="loading-text">Analyzing...</p></div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Energy Spike Forecast (48h)</h3>
+                    <div class="prediction-list" id="spike-list"><p class="loading-text">Analyzing...</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Efficiency & Wastage Analysis -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Efficiency & Waste Analysis
+            </h2>
+            <div class="analysis-grid" id="analysis-grid"></div>
+        </section>
+
+        <!-- Gemini AI Chat -->
+        <section class="dash-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                AI Energy Assistant
+            </h2>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-msg ai">
+                        <div class="msg-avatar">AI</div>
+                        <div class="msg-body">Welcome to Auto-Volt AI. Ask me about energy consumption, predictions, optimization strategies, or any machine-specific analysis.</div>
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Ask about energy patterns, predictions, savings..." onkeydown="if(event.key==='Enter')sendChat()">
+                    <button class="btn-send" onclick="sendChat()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Volt | AI Energy Intelligence</title>
+    <meta name="description" content="AI-powered energy consumption prediction for automobile factory machines">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* ── Features Section ── */
+        .features-section {
+            position: relative; z-index: 1;
+            max-width: 1100px; margin: 0 auto; padding: 80px 32px 100px;
+        }
+        .features-header { text-align: center; margin-bottom: 56px; }
+        .features-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; border-radius: 50px;
+            background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.2);
+            font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--accent-violet);
+            margin-bottom: 20px;
+        }
+        .features-title { font-size: 42px; font-weight: 800; margin-bottom: 14px; line-height: 1.2; }
+        .features-title span { color: var(--accent-cyan); }
+        .features-subtitle { font-size: 16px; color: var(--text-muted); max-width: 550px; margin: 0 auto; }
+
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 48px; }
+        .feature-card {
+            padding: 32px 28px; border-radius: 16px;
+            background: rgba(14, 14, 35, 0.6); border: 1px solid rgba(100, 120, 255, 0.1);
+            backdrop-filter: blur(10px); transition: all 0.4s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent-cyan); transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 240, 255, 0.08);
+        }
+        .feature-icon-wrap {
+            width: 52px; height: 52px; border-radius: 14px; display: flex;
+            align-items: center; justify-content: center; margin-bottom: 18px;
+        }
+        .feature-icon-wrap.overload { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); }
+        .feature-icon-wrap.energy { background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); }
+        .feature-icon-wrap.idle { background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); }
+        .feature-icon-wrap.waste { background: rgba(124, 58, 237, 0.1); color: var(--accent-violet); }
+        .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .feature-machines {
+            display: flex; flex-wrap: wrap; gap: 6px;
+        }
+        .feature-machine-tag {
+            padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 600;
+            letter-spacing: 0.5px; text-transform: uppercase;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-muted);
+        }
+
+        /* Nav feature link */
+        .nav-feature-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+            color: var(--text-secondary); text-decoration: none;
+            border: 1px solid var(--glass-border); transition: all 0.3s;
+        }
+        .nav-feature-link:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); background: rgba(0,240,255,0.04); }
+
+        @media (max-width: 768px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .features-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body class="hero-page">
+    <!-- Animated Grid Background -->
+    <div class="grid-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+            </div>
+            <span class="brand-text">AUTO-VOLT</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features-section" class="nav-feature-link" onclick="scrollToFeatures(); return false;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Features
+            </a>
+            <span class="nav-status"><span class="status-dot"></span> System Online</span>
+            <a href="/logout" class="btn-icon" title="Logout" style="text-decoration:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero-container">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            AI-POWERED ENERGY INTELLIGENCE
+        </div>
+
+        <h1 class="hero-title">
+            <span class="title-line">Predict.</span>
+            <span class="title-line accent">Optimize.</span>
+            <span class="title-line">Dominate.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Advanced machine learning engine monitoring <strong>CNC</strong>, <strong>Robotic Welding</strong>,
+            <strong>Hydraulic Press</strong> &amp; <strong>Paint Booth</strong> systems in real-time.
+            Predict overloads before they happen. Eliminate energy waste.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-value" data-target="4">0</div>
+                <div class="stat-label">Machines Monitored</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" data-target="99.2" data-suffix="%">0</div>
+                <div class="stat-label">Prediction Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" data-target="24" data-suffix="/7">0</div>
+                <div class="stat-label">Real-time Monitoring</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" data-target="30" data-suffix="%">0</div>
+                <div class="stat-label">Energy Savings</div>
+            </div>
+        </div>
+
+        <div class="hero-actions">
+            <a href="/dashboard" class="btn-primary" id="launch-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Launch Dashboard
+            </a>
+        </div>
+
+        <!-- Machine Cards Preview -->
+        <div class="machine-preview">
+            <div class="preview-card" style="--delay: 0.1s">
+                <div class="preview-icon cnc">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                </div>
+                <h3>CNC Milling</h3>
+                <p>45kW rated | Precision machining</p>
+                <div class="preview-bar"><div class="bar-fill" style="width:72%"></div></div>
+            </div>
+            <div class="preview-card" style="--delay: 0.2s">
+                <div class="preview-icon welding">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3>Robotic Welding</h3>
+                <p>55kW rated | Chassis assembly</p>
+                <div class="preview-bar"><div class="bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="preview-card" style="--delay: 0.3s">
+                <div class="preview-icon press">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 2v4M12 18v4M6 12h12"/></svg>
+                </div>
+                <h3>Hydraulic Press</h3>
+                <p>150kW rated | Panel stamping</p>
+                <div class="preview-bar"><div class="bar-fill" style="width:63%"></div></div>
+            </div>
+            <div class="preview-card" style="--delay: 0.4s">
+                <div class="preview-icon paint">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M12 11v6"/><path d="M8 21h8"/><path d="M12 17h.01"/></svg>
+                </div>
+                <h3>Paint Booth</h3>
+                <p>35kW rated | Electrostatic spray</p>
+                <div class="preview-bar"><div class="bar-fill" style="width:58%"></div></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features-section">
+        <div class="features-header">
+            <div class="features-badge">CORE CAPABILITIES</div>
+            <h2 class="features-title">Smart Tracking <span>Across All Machines</span></h2>
+            <p class="features-subtitle">Auto-Volt continuously monitors every machine on your factory floor, providing deep insight into four critical energy dimensions.</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Overload Periods -->
+            <div class="feature-card">
+                <div class="feature-icon-wrap overload">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3>Overload Period Detection</h3>
+                <p>AI predicts when machines will exceed safe power thresholds in the next 24 hours. Get severity-ranked alerts — critical, warning, and caution — with overload probability scores and predicted peak power. Prevents circuit trips, equipment damage, and costly unplanned downtime.</p>
+                <div class="feature-machines">
+                    <span class="feature-machine-tag">CNC Milling</span>
+                    <span class="feature-machine-tag">Robotic Welding</span>
+                    <span class="feature-machine-tag">Hydraulic Press</span>
+                    <span class="feature-machine-tag">Paint Booth</span>
+                </div>
+            </div>
+
+            <!-- Machine Energy Usage -->
+            <div class="feature-card">
+                <div class="feature-icon-wrap energy">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h3>Machine Energy Usage</h3>
+                <p>Track real-time power draw (kW), hourly consumption profiles, and 14-day energy trends for every machine. Interactive charts let you compare machines side-by-side with doughnut breakdowns showing which equipment consumes the most energy and why.</p>
+                <div class="feature-machines">
+                    <span class="feature-machine-tag">CNC Milling</span>
+                    <span class="feature-machine-tag">Robotic Welding</span>
+                    <span class="feature-machine-tag">Hydraulic Press</span>
+                    <span class="feature-machine-tag">Paint Booth</span>
+                </div>
+            </div>
+
+            <!-- Idle Consumption -->
+            <div class="feature-card">
+                <div class="feature-icon-wrap idle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Idle Consumption Tracking</h3>
+                <p>Detects "vampire loads" — energy consumed when machines are powered on but not producing. Auto-Volt identifies peak idle hours, calculates exact kWh wasted, and estimates cost savings from auto-shutdown policies. Typical factories waste 15-25% of energy to idle draw.</p>
+                <div class="feature-machines">
+                    <span class="feature-machine-tag">CNC Milling</span>
+                    <span class="feature-machine-tag">Robotic Welding</span>
+                    <span class="feature-machine-tag">Hydraulic Press</span>
+                    <span class="feature-machine-tag">Paint Booth</span>
+                </div>
+            </div>
+
+            <!-- Power Wastage -->
+            <div class="feature-card">
+                <div class="feature-icon-wrap waste">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Power Wastage Indicator</h3>
+                <p>Measures energy waste in three categories — overload waste, idle waste, and inefficiency losses. Each machine receives a live efficiency grade (A-D) with a performance bar. The waste distribution pie chart pinpoints exactly where your energy dollars are going.</p>
+                <div class="feature-machines">
+                    <span class="feature-machine-tag">CNC Milling</span>
+                    <span class="feature-machine-tag">Robotic Welding</span>
+                    <span class="feature-machine-tag">Hydraulic Press</span>
+                    <span class="feature-machine-tag">Paint Booth</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center;">
+            <a href="/dashboard" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Explore the Dashboard
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Animate stat counters
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.stat-value');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseFloat(el.dataset.target);
+                        const suffix = el.dataset.suffix || '';
+                        const isFloat = target % 1 !== 0;
+                        let current = 0;
+                        const step = target / 60;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
+                        }, 25);
+                        observer.unobserve(el);
+                    }
+                });
+            });
+            counters.forEach(c => observer.observe(c));
+        });
+
+        function scrollToFeatures() {
+            document.getElementById('features-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
